@@ -1,0 +1,6 @@
+Fonts bundled in this directory are licensed under the SIL Open Font License, Version 1.1:
+
+- Geist Mono (Copyright 2023 Vercel, Inc., SIL OFL 1.1)
+- Geist (Copyright 2023 Vercel, Inc., SIL OFL 1.1)
+
+Full license text: https://openfontlicense.org/open-font-license-official-text/

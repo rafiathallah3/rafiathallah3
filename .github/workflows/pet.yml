@@ -1,0 +1,38 @@
+# Regenerates pet/pet-light.svg and pet/pet-dark.svg from Rafi's live GitHub
+# contribution graph and commits them whenever the numbers change.
+name: feed the commit cat
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - pet/pet.py
+      - pet/sprites.py
+      - .github/workflows/pet.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: commit-cat
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: generate commit cat SVGs
+        run: python3 pet/pet.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: commit updated SVGs if changed
+        run: |
+          git add pet/pet-light.svg pet/pet-dark.svg
+          if git diff --cached --quiet; then echo "nothing new to eat"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: feed the commit cat"
+          git push
